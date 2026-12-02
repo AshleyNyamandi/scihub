@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef2ff;
+  --color-brand-200: #c7d2fe; 
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+}
+
+@layer base {
+  button {
+    @apply cursor-pointer;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-600 selection:text-white;
+  }
+}
+
+@layer components {
+  /* Layout & Containers */
+  
+  .page-container {
+    @apply min-h-screen flex items-center justify-center p-4 bg-linear-to-br from-slate-50 to-slate-200;
+  }
+  .auth-card {
+    @apply w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-100 p-8 space-y-6;
+  }
+
+  /* Typography */
+  .heading-1 {
+    @apply text-2xl font-bold tracking-tight text-slate-900;
+  }
+  .text-muted {
+    @apply text-sm text-slate-500;
+  }
+
+  /* Forms & Inputs */
+  .form-group {
+    @apply space-y-1.5;
+  }
+  .form-label {
+    @apply block text-sm font-medium text-slate-700;
+  }
+  .input-wrapper {
+    @apply relative flex items-center;
+  }
+  .input-icon {
+    @apply absolute left-3.5 w-4 h-4 text-slate-400 pointer-events-none;
+  }
+  .form-input {
+    @apply w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl 
+           transition-all duration-200 placeholder:text-slate-400
+           focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600;
+  }
+  .form-select {
+    @apply w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl 
+           transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-white 
+           bg-brand-600 hover:bg-brand-700 active:scale-[0.99] transition-all duration-200 
+           disabled:opacity-60 disabled:pointer-events-none shadow-sm shadow-brand-600/20;
+  }
+
+  /* Alerts & Feedback */
+  .alert-error {
+    @apply p-3.5 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm flex items-start gap-2.5;
+  }
+  .alert-success {
+    @apply p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm flex items-start gap-2.5;
+  }
+
+  /* Dashboard Shell */
+  .dash-shell {
+    @apply h-screen flex bg-slate-50 overflow-hidden;
+  }
+  .dash-sidebar {
+    @apply fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col 
+         overflow-y-auto
+         transition-transform duration-200;
+  }
+  .dash-main {
+    @apply flex-1 flex flex-col min-w-0 h-full overflow-hidden;
+
+  }
+  .dash-topbar {
+     @apply sticky top-0 z-30 h-16 shrink-0 bg-white/80 backdrop-blur-md border-b border-slate-200 
+         px-4 sm:px-8 flex items-center justify-between;
+  }
+  .dash-content {
+     @apply flex-1 overflow-y-auto p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6;
+  }
+
+  /* Navigation Items */
+  .nav-link {
+    @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 
+           hover:bg-slate-100 hover:text-slate-900 transition-colors;
+  }
+  .nav-link-active {
+    @apply bg-brand-50 text-brand-700 hover:bg-brand-50 hover:text-brand-700 font-semibold;
+  }
+
+  /* Cards & Badges */
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize;
+  }
+  .badge-brand {
+    @apply bg-brand-50 text-brand-700;
+  }
+  .badge-neutral {
+    @apply bg-slate-100 text-slate-700;
+  }
+
+  /* Secondary / Ghost Buttons */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-sm font-medium 
+           text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.99] transition-all;
+  }
+  .btn-danger-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-red-600 
+           hover:bg-red-50 transition-colors;
+  }
+
+/* Folder & Resource Explorer */
+  .folder-section {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden;
+  }
+  .folder-header {
+    @apply w-full px-5 py-4 flex items-center justify-between text-left 
+           hover:bg-slate-50/80 transition-colors;
+  }
+  .resource-row {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 
+           rounded-xl bg-slate-50/70 border border-slate-200/60 hover:border-brand-600/30 transition-colors;
+  }
+  .badge-scheme {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200/70;
+  }
+  .badge-paper {
+    @apply bg-amber-50 text-amber-800 border border-amber-200/70;
+  }
+
+  /* Modal Overlay & Dialog */
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4;
+  }
+  .modal-panel {
+    @apply w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-5 max-h-[90vh] overflow-y-auto;
+  }  
+
+/* Status Badges */
+  .badge-pending {
+    @apply bg-amber-50 text-amber-700 border border-amber-200/70;
+  }
+  .badge-confirmed {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200/70;
+  }
+  .badge-completed {
+    @apply bg-brand-50 text-brand-700 border border-brand-200/70;
+  }
+  .badge-cancelled {
+    @apply bg-red-50 text-red-700 border border-red-200/70;
+  }
+
+  /* Stat Cards & Tables */
+  .stat-card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex items-center justify-between;
+  }
+  .data-table-wrap {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full text-left border-collapse text-sm;
+  }
+  .data-table th {
+    @apply px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 bg-slate-50/80 border-b border-slate-200;
+  }
+  .data-table td {
+    @apply px-4 py-3.5 border-b border-slate-100 text-slate-700;
+  } 
+/* Public Top Navigation */
+  .public-nav {
+    @apply sticky top-0 z-40 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8;
+  }
+  .public-nav-inner {
+    @apply max-w-7xl mx-auto h-full flex items-center justify-between gap-4;
+  }
+  .public-nav-link {
+    @apply inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-600
+           hover:bg-slate-100 hover:text-slate-900 transition-colors;
+  }
+  .dropdown-menu {
+    @apply absolute left-0 mt-1.5 w-44 bg-white rounded-xl shadow-lg border border-slate-200/90 py-1.5 z-50;
+  }
+  .dropdown-item {
+    @apply w-full px-3.5 py-2 text-left text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700
+           flex items-center justify-between transition-colors;
+  }
+  .hero-section {
+    @apply max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center;
+  }  
+.lesson-tab {
+    @apply w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors
+           flex items-center justify-between gap-2;
+  }
+  .lesson-tab-active {
+    @apply bg-brand-50 border-brand-600/40 text-brand-700 font-semibold;
+  }
+  .lesson-tab-idle {
+    @apply bg-white border-slate-200/80 text-slate-700 hover:bg-slate-50;
+  }
+  .mcq-option {
+    @apply w-full text-left p-3.5 rounded-xl border text-sm transition-all flex items-center gap-3;
+  }
+  .mcq-option-idle {
+    @apply bg-slate-50/70 border-slate-200 text-slate-700 hover:border-brand-600/40 hover:bg-white;
+  }
+  .mcq-option-selected {
+    @apply bg-brand-50 border-brand-600 text-brand-700 font-medium ring-2 ring-brand-600/15;
+  }
+  .mcq-option-correct {
+    @apply bg-emerald-50 border-emerald-500 text-emerald-800 font-medium;
+  }
+  .mcq-option-wrong {
+    @apply bg-red-50 border-red-400 text-red-700;
+  }   
+.site-footer {
+    @apply bg-white border-t border-slate-200 mt-auto;
+  }
+  .site-footer-inner {
+    @apply max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10;
+  }
+  .footer-heading {
+    @apply text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5;
+  }
+  .footer-link {
+    @apply text-sm text-slate-500 hover:text-brand-600 transition-colors;
+  }
+  .site-footer-bottom {
+    @apply border-t border-slate-100 bg-slate-50/60;
+  }  
+  
+}

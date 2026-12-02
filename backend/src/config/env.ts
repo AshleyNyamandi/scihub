@@ -1,0 +1,20 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
+export const {
+PORT,
+MONGO_URI,
+JWT_SECRET,
+CLIENT_URL,
+NODE_ENV,
+EMAIL_HOST,
+EMAIL_PORT,
+EMAIL_USER,
+EMAIL_PASS,
+EMAIL_FROM,
+JWT_REFRESH_SECRET,
+SUPABASE_URL,
+SUPABASE_SECRET_KEY,
+SUPABASE_BUCKET_NAME
+}  = process.env;
