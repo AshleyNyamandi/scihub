@@ -17,9 +17,6 @@ export const sendAuthCookiesAndResponse = async (user: any, statusCode: number, 
   const accessToken = generateAccessToken(user._id.toString(), user.role, user.email);
   const refreshToken = generateRefreshToken(user._id.toString());
 
-  user.refreshToken = refreshToken;
-  await user.save();
-
   const isProduction = NODE_ENV === 'production';
   const cookieOptions = {
     httpOnly: true,

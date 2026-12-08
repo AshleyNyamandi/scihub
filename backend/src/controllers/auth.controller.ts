@@ -135,7 +135,7 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
     const userId = decoded.userId || decoded.id;
 
     const user = await User.findById(userId);
-    if (!user || user.refreshToken !== refreshToken) {
+    if (!user) {
       res.status(401).json({ message: 'Invalid or expired refresh token' });
       return;
     }

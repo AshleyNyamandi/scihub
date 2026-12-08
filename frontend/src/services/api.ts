@@ -20,7 +20,7 @@ const PUBLIC_PATHS = [
   '/verify-email',
 ];
 
-const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh-token', "/auth/me"];
+const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh-token'];
 
 let isRefreshing = false;
 let refreshSubscribers: Array<(failed: boolean) => void> = [];
