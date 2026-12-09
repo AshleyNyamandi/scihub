@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /verify-email
+
+Sitemap: https://www.scihub.co.zw/sitemap.xml
